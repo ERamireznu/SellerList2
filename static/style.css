@@ -1,0 +1,58 @@
+body{
+    font-family: Arial;
+    margin:40px;
+}
+
+table{
+    border: 1px solid black;
+    border-collapse:collapse;
+    width:100%;
+    max-width:700px;
+}
+
+th{
+    text-align:left;
+    border-bottom:2px solid gray;
+    padding:8px;
+}
+
+td{
+    padding:6px;
+}
+
+.qty{
+    text-align:right;
+    width:60px;
+    font-size:18px;
+}
+
+.but_table{
+    width:30px;
+    height:30px;
+    font-size:18px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+tfoot{
+    border-top:1px solid black;
+    font-size:18px;
+}
+
+.clear_btn{
+    background-color: #F3AFB4;
+    padding:10px 10px;
+    margin-bottom:2px;
+    font-size:14px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.edit_btn{
+    background-color: lightyellow;
+    padding:10px 10px;
+    margin-bottom:2px;
+    font-size:14px;
+    border-radius:5px;
+    cursor:pointer;
+}
