@@ -2,6 +2,9 @@
 def regvtas_pymaker(counts_exp):
     import datetime
     import json
+    import os
+    data_dir = "/vtas"
+    json_file = os.path.join(data_dir, "RV.json")
 
     fecha = f"{str(datetime.datetime.now())[:10]}"
     hora = f"{str(datetime.datetime.now())[11:19]}"
@@ -15,14 +18,14 @@ def regvtas_pymaker(counts_exp):
         Ventas.append(ven)
     #------------------------
     #read json file:
-    with open("RV.json", "r") as f:
-        try:
+    try:
+        with open(json_file, "r") as f:
             tot_ven = json.load(f)
-        except:
-            tot_ven = ''
+    except:
+        tot_ven = ''   #json_file doesn't exist yet
 
     #save to json file:
-    with open("RV.json", "w") as f:
+    with open(json_file, "w") as f:
         if tot_ven == '':
             json.dump(Ventas, f, indent=4)
         elif type(tot_ven)==list:
@@ -37,13 +40,18 @@ def regvtas_xlsxmaker():
     from openpyxl import Workbook, load_workbook
     from openpyxl.styles import Font
     import json
+    import os
+    data_dir = "/vtas"
+    json_file = os.path.join(data_dir, "RV.json")
+    xlsx_file = os.path.join(data_dir, "RegVtas.xlsx")
+
     #obs: when starting, RegVtas.xlsx must be empty
     #add new data (read json file):
-    with open("RV.json", "r") as f:
-        try:
+    try:
+        with open(json_file, "r") as f:
             Ventas_all = json.load(f)           
-        except:
-            Ventas_all = []   #assume RV is empty
+    except:
+        Ventas_all = []   #assume: RV is empty or doesn't exist
 
     Rows_all = []   #consider 1st line as a head
     if len(Ventas_all) > 0:
@@ -87,5 +95,4 @@ def regvtas_xlsxmaker():
         
         wss.column_dimensions['A'].width = 12  #set col width
         
-        #wbs.save(path)
-        wbs.save("RegVtas.xlsx")
+        wbs.save(xlsx_file)
