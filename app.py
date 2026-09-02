@@ -7,6 +7,11 @@ show_editor = False
 app = Flask(__name__)
 import items_dat_RV
 import RegVtas_maker
+#new-------------------------\/
+import os
+print("VTAS exists:", os.path.exists("/vtas"))
+print("VTAS contents:", os.listdir("/vtas"))
+#new-------------------------/\
 
 Items00 = items_dat_RV.dic_Items00
 counts = {itm: 0 for itm in Items00}
