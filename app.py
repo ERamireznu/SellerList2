@@ -3,6 +3,7 @@
     #25/08/26 renamed "app" for gthb/rwy
 from flask import Flask, render_template, request, redirect, url_for
 from flask import jsonify
+from flask import send_file
 show_editor = False
 app = Flask(__name__)
 import items_dat_RV
@@ -129,7 +130,19 @@ def update():
 
     return jsonify({"qty": counts[itm],
                     "subtotals": subtotals[itm],"total_final": total_final})
-                    
+
+#new020926-------------------------\/
+@app.route("/download-json")
+def download_json():
+    return send_file("/vtas/RV.json",
+        as_attachment=True, download_name="RV.json")
+
+@app.route("/download-excel")
+def download_excel():
+    return send_file("/vtas/RegVtas.xlsx",
+        as_attachment=True, download_name="RegVtas.xlsx")
+#new020926-------------------------/\
+
 if __name__ == "__main__":
     app.run(debug=True)
 
